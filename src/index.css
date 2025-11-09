@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Widget-specific styles */
+#support-widget-root {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Headers use Plus Jakarta Sans */
+#support-widget-root h1,
+#support-widget-root h2,
+#support-widget-root h3,
+#support-widget-root h4,
+#support-widget-root h5,
+#support-widget-root h6 {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Smooth animation for chat window */
+@keyframes slide-in-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-in {
+  animation: slide-in-from-bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom scrollbar for message area */
+#support-widget-root ::-webkit-scrollbar {
+  width: 6px;
+}
+
+#support-widget-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#support-widget-root ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+#support-widget-root ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Fullscreen chat window on all screen sizes */
+#support-widget-root .chat-window {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important; /* Dynamic viewport height for mobile */
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  touch-action: pan-y; /* Allow vertical scrolling within chat only */
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Prevent page scroll when widget is open */
+body:has(#support-widget-root .chat-window),
+html:has(#support-widget-root .chat-window) {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none !important;
+}
+
+/* Input and footer container - fixed at bottom, above keyboard */
+#support-widget-root .chat-window > div:last-child {
+  position: fixed !important;
+  flex-shrink: 0 !important;
+  z-index: 100 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* Prevent input from causing page scroll */
+#support-widget-root input[type="text"] {
+  touch-action: manipulation;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Ensure input and footer stay fixed at bottom */
+#support-widget-root form {
+  position: relative;
+  z-index: 10;
+  background: white;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+/* Prevent input from causing viewport changes */
+#support-widget-root input[type="text"]:focus {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Prevent viewport from shifting when keyboard appears */
+@supports (height: 100dvh) {
+  #support-widget-root .chat-window {
+    height: 100dvh !important;
+  }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  #support-widget-root .chat-window {
+    height: -webkit-fill-available !important;
+  }
+  
+  body:has(#support-widget-root .chat-window) {
+    height: -webkit-fill-available !important;
+  }
+}
+
+/* Adjust chat button position */
+#support-widget-root button[aria-label="Open support chat"] {
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+}
